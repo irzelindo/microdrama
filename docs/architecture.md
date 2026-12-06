@@ -5,19 +5,22 @@ The first milestone is a runnable React Native app, using Expo SDK 58, TypeScrip
 ## Layout
 
 - `apps/mobile/src/app`: discovery, search, library, profile, series details, watch routes and membership information.
-- `apps/mobile/src/data/catalogue.ts`: original pilot scripts and upcoming concepts. Only three published storyboard chapters are playable.
-- `apps/mobile/src/features/player`: storyboard playback, optional device text-to-speech, and a native video player for licensed published media.
+- `apps/mobile/src/data/catalogue.ts`: episode metadata and upcoming concepts; released episodes require a video descriptor.
+- `apps/mobile/src/data/video-manifest.json`: measured durations, codecs, dimensions and checksums of the rendered pilots.
+- `apps/mobile/src/features/player`: native video playback, progress restoration, loading/retry states and episode completion.
+- `apps/mobile/assets/videos`: the three complete audiovisual pilots, bundled for offline playback.
+- `content/`: original scripts, generated image sources and prompts, voice credits and a reproducible offline render workflow.
 - `apps/mobile/src/lib`: catalogue/access selectors, validated persistence and the library provider.
 - `apps/mobile/tests`: Node unit tests for timelines, access rules, filtering and persisted data.
 - `tests/e2e`: browser interaction tests at an Android-sized viewport.
 
 ## State and playback
 
-AsyncStorage holds bookmarks and watch positions on the device. Reads are validated, unsupported schema versions are ignored and writes are ordered to avoid an older save overtaking a newer one. No login, cross-device sync or analytics service is connected. The app shows a notice if local reads or writes fail.
+AsyncStorage holds bookmarks and watch positions on the device. Schema version 2 preserves bookmarks from the original storyboard build and discards its incompatible playback offsets. The original storage key is retained for migration. Reads are validated and writes are ordered. No login, cross-device sync or analytics service is connected. The app shows a notice if local reads or writes fail.
 
-Storyboards do not autoplay. The timer pauses when the app goes into the background. Optional narration uses the device voice through `expo-speech`; on Android it stops and restarts the current scene when resuming, because Android TTS has no pause/resume API. Narrated scenes advance after speech finishes, avoiding truncation at the estimated scene duration. Leaving the player stops narration.
+Episodes play through `expo-video`. The media file contains the picture and sound together, so pausing or seeking moves both on the same timeline. Native controls handle seeking and fullscreen playback. English captions are burned into the pilots for reliable offline display. Device text-to-speech and the slideshow reader have been removed.
 
-All released pilot chapters currently use procedural artwork and captions. These are clearly labelled previews. Adding an approved `videoUrl` to a free, released episode selects the `expo-video` path, including playback restoration and error presentation. No external sample film is bundled or presented as an original.
+The player starts only on user action, pauses on backgrounding, saves actual playback time and restores it after loading. Completion offers the next released free episode; it never opens an unreleased or premium episode automatically. Released entries need either a recognised bundled video or an HTTPS remote video descriptor. Production scripts alone cannot make an episode playable.
 
 ## Subscription boundary
 
@@ -31,4 +34,4 @@ Image generation, licensed speech synthesis and editorial approval belong in a s
 
 The Android package identifier is provisionally `com.irzelindo.microdrama`. Confirm ownership and store identity before production publishing. EAS profiles are provided, but linking an Expo project, signing an APK/AAB, store accounts, Play Billing products and payouts require the owner's configuration. iOS configuration is included for future development, without an App Store release claim.
 
-References: [Expo SDK](https://docs.expo.dev/versions/v58.0.0/), [Expo Router](https://docs.expo.dev/router/introduction/), [Speech](https://docs.expo.dev/versions/v58.0.0/sdk/speech/), [Video](https://docs.expo.dev/versions/v58.0.0/sdk/video/).
+References: [Expo SDK](https://docs.expo.dev/versions/v58.0.0/), [Expo Router](https://docs.expo.dev/router/introduction/), [Video](https://docs.expo.dev/versions/v58.0.0/sdk/video/).

@@ -1,7 +1,8 @@
 import { catalogue } from '../data/catalogue';
+import videoManifest from '../data/video-manifest.json';
 import type { Episode, Genre, LibraryState, Series, WatchProgress } from '../types/content';
 
-export const emptyLibrary = (): LibraryState => ({ version: 1, savedIds: [], progress: {} });
+export const emptyLibrary = (): LibraryState => ({ version: 2, savedIds: [], progress: {} });
 export function findSeries(id: string | undefined): Series | undefined {
   return catalogue.find((item) => item.id === id);
 }
@@ -10,7 +11,13 @@ export function findEpisode(id: string | undefined): Episode | undefined {
 }
 /** This preview never grants access based on a client-side subscription flag. */
 export function canPlayEpisode(episode: Episode | undefined): episode is Episode {
-  return !!episode && episode.access === 'free' && episode.status === 'ready' && (episode.scenes.length > 0 || !!episode.videoUrl);
+  if (!episode || episode.access !== 'free' || episode.status !== 'ready' || !episode.video) return false;
+  if (episode.video.kind === 'bundled') return Object.hasOwn(videoManifest, episode.video.assetId);
+  if (episode.video.kind !== 'remote') return false;
+  try {
+    const url = new URL(episode.video.url);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  } catch { return false; }
 }
 export function searchSeries(query: string, genre: Genre | 'All' = 'All'): Series[] {
   const search = query.trim().toLocaleLowerCase('en');
@@ -18,19 +25,6 @@ export function searchSeries(query: string, genre: Genre | 'All' = 'All'): Serie
 }
 export function clampPosition(episode: Episode, positionMs: number): number {
   return Number.isFinite(positionMs) ? Math.min(Math.max(0, positionMs), episode.durationSeconds * 1000) : 0;
-}
-export function sceneAtPosition(episode: Episode, positionMs: number) {
-  const position = clampPosition(episode, positionMs);
-  let startMs = 0;
-  for (let index = 0; index < episode.scenes.length; index++) {
-    const scene = episode.scenes[index];
-    const endMs = startMs + scene.durationSeconds * 1000;
-    if (position < endMs || index === episode.scenes.length - 1) {
-      return { scene, index, startMs, endMs, elapsedMs: position - startMs };
-    }
-    startMs = endMs;
-  }
-  return undefined;
 }
 export function nextFreeEpisode(episode: Episode): Episode | undefined {
   return findSeries(episode.seriesId)?.episodes.find((item) => item.number > episode.number && canPlayEpisode(item));
@@ -50,11 +44,12 @@ function record(value: unknown): value is Record<string, unknown> {
 /** Validate disk data as untrusted input; remove unknown content and impossible positions. */
 export function sanitiseLibrary(value: unknown, now = Date.now()): LibraryState {
   const result = emptyLibrary();
-  if (!record(value) || value.version !== 1) return result;
+  if (!record(value) || (value.version !== 1 && value.version !== 2)) return result;
   if (Array.isArray(value.savedIds)) {
     result.savedIds = [...new Set(value.savedIds.filter((id): id is string => typeof id === 'string' && !!findSeries(id)))];
   }
-  if (!record(value.progress)) return result;
+  // Keep bookmarks; storyboard offsets do not describe the finished video timeline.
+  if (value.version === 1 || !record(value.progress)) return result;
   for (const [id, item] of Object.entries(value.progress)) {
     const episode = findEpisode(id);
     if (!canPlayEpisode(episode) || !record(item) || typeof item.positionMs !== 'number' || !Number.isFinite(item.positionMs)) continue;

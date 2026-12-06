@@ -1,16 +1,16 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import type { ArtworkVariant } from '../types/content';
 import { Icon } from './ui';
 
-/** Local procedural artwork keeps the pilot usable without external images or unlicensed media. */
+/** The pilot uses its own generated artwork; unreleased concepts use local cover designs. */
 export function Artwork({ variant, height = 270 }: { variant: ArtworkVariant; height?: number }) {
-  const palette = variant === 'tomorrow' ? ['#3C365E', '#151923', '#14151B'] as const : variant === 'letters' ? ['#744D51', '#302030', '#1D1922'] as const : ['#2C5353', '#142F31', '#101D24'] as const;
+  if (variant === 'tomorrow') return <Image source={require('../../assets/posters/mara-pilot.png')} resizeMode="cover" style={{ height, width: '100%', borderRadius: 18 }} accessible={false} />;
+  const palette = variant === 'letters' ? ['#744D51', '#302030', '#1D1922'] as const : ['#2C5353', '#142F31', '#101D24'] as const;
   return <LinearGradient colors={palette} style={[a.canvas, { height }]} accessible={false}>
     <View style={[a.halo, variant === 'letters' && { backgroundColor: '#D9A58A' }, variant === 'floor' && { backgroundColor: '#82B5A2' }]} />
     <View style={a.grainLine} />
-    {variant === 'tomorrow' ? <View style={a.door}><View style={a.doorInner}><View style={a.doorKnob} /></View><View style={a.light} /></View>
-      : variant === 'letters' ? <View style={a.envelope}><Icon name="mail-outline" size={100} color="#E9C7B3" /></View>
+    {variant === 'letters' ? <View style={a.envelope}><Icon name="mail-outline" size={100} color="#E9C7B3" /></View>
       : <View style={a.floors}>{[0, 1, 2, 3, 4].map((floor) => <View key={floor} style={[a.floor, floor === 2 && { borderColor: '#9AC8AA', backgroundColor: '#376159' }]} />)}</View>}
     <LinearGradient colors={['transparent', '#0C0C10']} style={a.fade} />
   </LinearGradient>;

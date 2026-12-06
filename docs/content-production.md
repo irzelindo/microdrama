@@ -6,7 +6,7 @@ The application targets international English-speaking viewers with original fic
 
 An audio editor receives warnings in her own voice from the next day. Each complete warning erases a memory. Mara Reed's missing brother Daniel and her neighbour Owen connect the messages to an abandoned recording facility. The planned season resolves its central mystery.
 
-Twelve chapter titles and the first three playable scripts are in `apps/mobile/src/data/catalogue.ts`. Later chapters are explicitly in production; the app does not advertise them as watchable finished media. The first three scripts can be reviewed with captions or device narration before spending on final production.
+Twelve episode titles are listed in `apps/mobile/src/data/catalogue.ts`. The first three are now complete audiovisual pilots in `apps/mobile/assets/videos/`. Their original scripts are retained in `content/tomorrow/episode-scripts.json`, outside the mobile playback interface. Later episodes are explicitly in production.
 
 ## Production recipe
 
@@ -18,4 +18,17 @@ Twelve chapter titles and the first three playable scripts are in `apps/mobile/s
 6. Review consistency, legibility and audio on a phone. Export the vertical master, captions, cover, rights record and release metadata.
 7. Upload through the future administrative workflow. Publish only approved media and retain the relevant provider terms and asset-generation records.
 
-Provider API keys belong on the production server. Nothing in the starter app calls a paid image or voice provider. Device TTS is a clearly labelled review aid, not a final studio voice performance.
+The pilot images were generated from a shared character reference. English narration was generated offline with Piper's `en_US-ljspeech-medium` voice, whose model card identifies a public-domain dataset and training from scratch. The source and model hashes are recorded in the [media credits](../content/tomorrow/MEDIA_CREDITS.md). The soundtrack includes original synthesised ambience and effects. The render script produces captioned H.264/AAC MP4 files; it does not generate voices on the viewer's phone.
+
+## Reproduce the render (Linux or WSL)
+
+Install FFmpeg with libx264/libass and Python 3.12, then:
+
+```bash
+python3 -m pip install -r content/requirements.txt
+python3 -m piper.download_voices en_US-ljspeech-medium --data-dir .local/voices
+python3 content/render_episodes.py --model .local/voices/en_US-ljspeech-medium.onnx --work .local/render-work
+npm run verify:media
+```
+
+The generated MP4 files and manifest are committed for the pilot. Model weights and temporary rendering files are excluded from Git. Larger catalogues should be transcoded and streamed from managed storage. Provider API keys belong on the production server.

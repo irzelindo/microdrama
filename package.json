@@ -1,6 +1,6 @@
 {
   "name": "microdrama",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "workspaces": [
     "apps/mobile"
@@ -16,9 +16,10 @@
     "lint": "npm run lint --workspace @microdrama/mobile",
     "test": "node --import tsx --test apps/mobile/tests/*.test.ts",
     "export:web": "npm run export:web --workspace @microdrama/mobile",
-    "check": "npm run typecheck && npm run lint && npm test",
+    "check": "npm run typecheck && npm run lint && npm test && npm run verify:media",
     "export:android": "npm run export:android --workspace @microdrama/mobile",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify:media": "node scripts/verify-media.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

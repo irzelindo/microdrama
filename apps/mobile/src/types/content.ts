@@ -1,13 +1,8 @@
 export type Genre = 'Mystery' | 'Romance' | 'Thriller';
 export type ArtworkVariant = 'tomorrow' | 'letters' | 'floor';
 
-export interface Scene {
-  id: string;
-  title: string;
-  setting: string;
-  text: string;
-  durationSeconds: number;
-}
+export type BundledVideoId = 'tomorrow-1' | 'tomorrow-2' | 'tomorrow-3';
+export type EpisodeVideo = { kind: 'bundled'; assetId: BundledVideoId } | { kind: 'remote'; url: string };
 
 export interface Episode {
   id: string;
@@ -18,9 +13,8 @@ export interface Episode {
   access: 'free' | 'premium';
   status: 'ready' | 'planned';
   durationSeconds: number;
-  scenes: Scene[];
-  /** Add only licensed, published media. Premium URLs must come from an authorised server. */
-  videoUrl?: string;
+  /** Released episodes have a complete audiovisual file, not a production script. */
+  video?: EpisodeVideo;
 }
 
 export interface Series {
@@ -43,7 +37,7 @@ export interface WatchProgress {
 }
 
 export interface LibraryState {
-  version: 1;
+  version: 2;
   savedIds: string[];
   progress: Record<string, WatchProgress>;
 }

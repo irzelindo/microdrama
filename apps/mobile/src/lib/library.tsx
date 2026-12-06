@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { canPlayEpisode, clampPosition, emptyLibrary, findEpisode, findSeries, sanitiseLibrary } from './catalogue';
 import type { LibraryState } from '../types/content';
 
+// Retain the existing key; sanitiseLibrary migrates the schema and keeps bookmarks.
 const STORAGE_KEY = 'microdrama.library.v1';
 let pendingSave = Promise.resolve();
 function saveInOrder(state: LibraryState) {

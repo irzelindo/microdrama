@@ -2,11 +2,11 @@
 
 ## Milestone 1: mobile foundation (this change)
 
-English discovery and search, series details, three original storyboard chapters, optional device narration, captions, scene controls, local bookmarks and resume, honest prelaunch membership information, native video adapter, EAS profiles and automated checks.
+English discovery and search, series details, local bookmarks and resume, honest prelaunch membership information, EAS profiles and automated checks.
 
-## Milestone 2: produce a finished pilot
+## Milestone 2: audiovisual pilots (implemented)
 
-Approve a character/setting reference, generate consistent original images, choose commercially licensed synthetic voices, edit the performances, add sound and captions, export a vertical master and review it on an Android phone. Replace the first storyboard with the approved hosted video. Validate audience interest before committing to a larger production schedule.
+Three original episodes now have complete vertical 720p MP4 files with generated images, neural English narration, original ambience/effects and synchronised captions. The app uses native video playback for every released episode. Scripts and render sources are retained in `content/`. Next, review the pilots on physical Android devices, test audience interest and improve voice performances, visual motion and pacing before expanding the catalogue.
 
 ## Milestone 3: backend and publishing workflow
 

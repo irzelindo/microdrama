@@ -1,0 +1,44 @@
+{
+  "tomorrow-1": {
+    "durationSeconds": 112,
+    "actualDurationSeconds": 111.064698,
+    "width": 720,
+    "height": 1280,
+    "frameRate": 24,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "language": "en",
+    "captions": "burned-in",
+    "sceneCount": 8,
+    "sha256": "b849a3c88c9db5c7f27b4d01f6e44a81513c3bf55657fe44c10504b4106db6b1",
+    "bytes": 2518177
+  },
+  "tomorrow-2": {
+    "durationSeconds": 93,
+    "actualDurationSeconds": 92.02322,
+    "width": 720,
+    "height": 1280,
+    "frameRate": 24,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "language": "en",
+    "captions": "burned-in",
+    "sceneCount": 6,
+    "sha256": "c66f1c21044d1843d9907e9da5d41e73aea63b2a58a4fd882b5a75ad9065bfc0",
+    "bytes": 2104693
+  },
+  "tomorrow-3": {
+    "durationSeconds": 105,
+    "actualDurationSeconds": 104.02322,
+    "width": 720,
+    "height": 1280,
+    "frameRate": 24,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "language": "en",
+    "captions": "burned-in",
+    "sceneCount": 7,
+    "sha256": "a68129307c09bc1aa33d00a1cc7c83250495dfa1b1180a24fabb7e0d285479a3",
+    "bytes": 2532009
+  }
+}

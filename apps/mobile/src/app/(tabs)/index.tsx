@@ -27,7 +27,7 @@ export default function DiscoverScreen() {
         <Pressable accessibilityRole="button" accessibilityLabel="See series and episode list" onPress={() => router.push({ pathname: '/series/[id]', params: { id: featured.id } })}><Text style={d.details}>Series & episodes  →</Text></Pressable>
       </LinearGradient>
     </View>
-    <View style={d.note}><Icon name="sparkles-outline" color={colors.accent} size={19} /><Text style={[s.small, { flex: 1 }]}>Meet the stories in storyboard form. Final illustrations and voice performances are on the way.</Text></View>
+    <View style={d.note}><Icon name="videocam-outline" color={colors.accent} size={19} /><Text style={[s.small, { flex: 1 }]}>Short vertical videos with original AI imagery, English narration, sound and captions.</Text></View>
     {ongoing.length > 0 && <Section title="Pick up where you left off">{ongoing.slice(0, 2).map((item) => {
       const episode = findEpisode(item.episodeId)!; const series = findSeries(episode.seriesId)!;
       return <Pressable key={item.episodeId} accessibilityRole="button" accessibilityLabel={`Continue ${episode.title}`} style={d.continue} onPress={() => router.push({ pathname: '/watch/[episodeId]', params: { episodeId: episode.id } })}><Icon name="play-circle" color={colors.accent} size={36} /><View style={{ flex: 1, gap: 5 }}><Text style={d.continueTitle}>{series.title}</Text><Text style={s.small}>Chapter {episode.number} · {episode.title}</Text><View style={d.progress}><View style={[d.progressFill, { width: `${Math.min(100, item.positionMs / (episode.durationSeconds * 10))}%` }]} /></View></View></Pressable>;
