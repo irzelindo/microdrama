@@ -3,7 +3,6 @@ name: Mobile checks
 on:
   push:
     branches: [main, 'feature/**', 'fix/**']
-  pull_request:
   workflow_dispatch:
 
 permissions:

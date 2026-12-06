@@ -6,10 +6,10 @@ The first milestone is a functional **storyboard preview**: three original chapt
 
 ## Run on your Android phone
 
-Use Node.js 24 and npm. Until the initial PR is merged, check out `feature/mobile-foundation`.
+Use Node.js 24 and npm. Development changes are published directly to `main`.
 
 ```bash
-git clone --branch feature/mobile-foundation https://github.com/irzelindo/microdrama.git
+git clone https://github.com/irzelindo/microdrama.git
 cd microdrama
 npm ci
 npm start
