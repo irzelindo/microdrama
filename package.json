@@ -1,0 +1,30 @@
+{
+  "name": "microdrama",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/mobile"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "npm run start --workspace @microdrama/mobile",
+    "android": "npm run android --workspace @microdrama/mobile",
+    "web": "npm run web --workspace @microdrama/mobile",
+    "typecheck": "npm run typecheck --workspace @microdrama/mobile",
+    "lint": "npm run lint --workspace @microdrama/mobile",
+    "test": "node --import tsx --test apps/mobile/tests/*.test.ts",
+    "export:web": "npm run export:web --workspace @microdrama/mobile",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "export:android": "npm run export:android --workspace @microdrama/mobile",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.0",
+    "eslint-config-expo": "~58.0.0",
+    "tsx": "^4.21.0"
+  }
+}
